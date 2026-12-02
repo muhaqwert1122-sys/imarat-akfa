@@ -43,8 +43,26 @@ footer{max-width:1280px;margin:18px auto 35px;padding:0 20px;color:var(--muted);
 <script>
 const KEY='homeRenovationManager_v1';
 const categories=['Демонтаж','Строительные работы','Электрика','Сантехника','Вентиляция и кондиционирование','Отопление','Черновая отделка','Чистовая отделка','Потолки','Окна и двери','Мебель','Освещение','Техника','Услуги и мастера','Доставка и транспорт','Такси','Инструменты','Прочее'];
+const seedExpenses=[
+{id:'imarat-01',date:'2026-11-02',category:'Услуги и мастера',type:'Работа мастера',description:'Аванс мастеру Исроилжону',person:'Исроилжон',amount:50000,comment:''},
+{id:'imarat-02',date:'',category:'Строительные работы',type:'Покупка',description:'Рейка, 7 шт.',person:'',amount:7650,comment:''},
+{id:'imarat-03',date:'',category:'Строительные работы',type:'Покупка',description:'Леса, 4 шт.',person:'',amount:17000,comment:''},
+{id:'imarat-04',date:'2026-11-12',category:'Услуги и мастера',type:'Работа мастера',description:'Автовышка, 14 этаж',person:'',amount:16000,comment:''},
+{id:'imarat-05',date:'2026-11-12',category:'Доставка и транспорт',type:'Доставка',description:'Доставка мусора',person:'',amount:5600,comment:''},
+{id:'imarat-06',date:'2026-11-14',category:'Услуги и мастера',type:'Работа мастера',description:'Аванс мастеру Исроилжону',person:'Исроилжон',amount:100000,comment:''},
+{id:'imarat-07',date:'2026-11-09',category:'Электрика',type:'Работа мастера',description:'Аванс электрику через Комолидина',person:'Комолидин',amount:51000,comment:''},
+{id:'imarat-08',date:'',category:'Вентиляция и кондиционирование',type:'Работа мастера',description:'Аванс на вентиляцию через фирму MAXSIMUS',person:'MAXSIMUS',amount:30000,comment:''},
+{id:'imarat-09',date:'2026-11-14',category:'Вентиляция и кондиционирование',type:'Покупка',description:'Трубы кондиционера',person:'',amount:65000,comment:''},
+{id:'imarat-10',date:'',category:'Вентиляция и кондиционирование',type:'Работа мастера',description:'Услуга монтажа вентиляции через Мухаммадюсуфа',person:'Мухаммадюсуф',amount:40000,comment:''},
+{id:'imarat-11',date:'',category:'Сантехника',type:'Доставка',description:'Унитаз, сантехника, доставка и прочее',person:'',amount:36000,comment:''},
+{id:'imarat-12',date:'',category:'Сантехника',type:'Покупка',description:'Сантехническая труба Илес через Исроилжона',person:'Исроилжон',amount:12835,comment:''},
+{id:'imarat-13',date:'',category:'Сантехника',type:'Покупка',description:'Сантехническая труба и скрытый механизм',person:'',amount:105700,comment:''},
+{id:'imarat-14',date:'',category:'Доставка и транспорт',type:'Прочее',description:'Мастера, базар, такси и мелкие доставки',person:'',amount:19000,comment:''},
+{id:'imarat-15',date:'',category:'Вентиляция и кондиционирование',type:'Работа мастера',description:'Вентиляция, «Махмум»',person:'Мухаммадюсуф',amount:100000,comment:''},
+{id:'imarat-16',date:'',category:'Прочее',type:'Покупка',description:'Фарух, базар через Хожи ака',person:'Фарух',amount:150100,comment:''}
+];
 let db={budget:0,house:'Мой дом',expenses:[],debts:[],masters:[]};
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x)db={...db,...x}}catch(e){}}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x)db={...db,...x}}catch(e){}if(!db.expenses.length)db.expenses=seedExpenses.slice();if(!db.debts.length)db.debts=[{id:'imarat-debt-muhammad-yusuf',person:'Мухаммад Юсуф',work:'Вентиляция',total:242000,payments:[],due:'',comment:''},{id:'imarat-debt-abdulloh',person:'Абдуллох',work:'Электрика',total:91304,payments:[],due:'',comment:'74 734 + 16 570 сом'}]}
 function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
 const money=n=>(Number(n)||0).toLocaleString('ru-RU',{maximumFractionDigits:2})+' сом';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
