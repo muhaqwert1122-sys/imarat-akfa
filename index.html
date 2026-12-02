@@ -38,11 +38,11 @@ footer{max-width:1280px;margin:18px auto 35px;padding:0 20px;color:var(--muted);
 <div class="category-heading"><div><h2>Смета по направлениям</h2><p>Расходы сгруппированы по материалам, услугам и прочим затратам.</p></div></div>
 <div id="categorySections" class="category-grid"></div>
 </section>
-<nav class="tabs"><button class="active" data-tab="debts">Кому должен</button><button data-tab="masters">Мастера и подрядчики</button><button data-tab="settings">Настройки бюджета</button></nav>
+<nav class="tabs"><button class="active" data-tab="debts">Кому должен</button></nav>
 
 <section id="debts" class="section panel"><div class="toolbar"><div><h2>Долги и обязательства</h2><span class="muted">Сколько договорились заплатить, сколько уже дали и сколько осталось</span></div></div><div class="tablewrap"><table><thead><tr><th>Кому</th><th>За что</th><th>Общая сумма</th><th>Оплачено</th><th>Осталось</th><th>Срок</th><th>Комментарий</th><th></th></tr></thead><tbody id="debtRows"></tbody></table></div></section>
-<section id="masters" class="section panel"><div class="toolbar"><div><h2>Мастера и подрядчики</h2><span class="muted">Контакты и виды работ</span></div><button onclick="openMaster()">＋ Добавить мастера</button></div><div class="tablewrap"><table><thead><tr><th>Имя / компания</th><th>Специализация</th><th>Телефон</th><th>Комментарий</th><th></th></tr></thead><tbody id="masterRows"></tbody></table></div></section>
-<section id="settings" class="section panel"><h2>Настройки бюджета</h2><div class="formgrid"><div><label class="field">Общий бюджет ремонта (сом)</label><input id="budgetInput" type="number" min="0" placeholder="Например, 1000000"></div><div><label class="field">Название объекта</label><input id="houseName" placeholder="Например, Дом"></div></div><div class="form-actions"><button onclick="saveSettings()">Сохранить настройки</button></div><div class="notice">Изменения сохраняются автоматически в этом браузере на этом устройстве.</div></section>
+
+
 </main><footer>Данные хранятся локально в браузере. Данные сохраняются в браузере на этом устройстве.</footer>
 <div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle">Новая запись</h2><button class="x" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
 <script>
@@ -113,7 +113,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const sum=a=>a.reduce((t,x)=>t+(Number(x)||0),0);
 function paidFor(d){return sum(d.payments||[])}
 function remaining(d){return Math.max(0,Number(d.total||0)-paidFor(d))}
-function render(){document.getElementById('budgetVal').textContent=money(db.budget);let spent=sum(db.expenses.map(x=>x.amount));let due=sum(db.debts.map(remaining));document.getElementById('spentVal').textContent=money(spent);document.getElementById('leftVal').textContent=money(Number(db.budget)-spent);document.getElementById('debtVal').textContent=money(due);document.getElementById('paidSummary').textContent=money(sum(db.debts.map(paidFor)));document.getElementById('dueSummary').textContent=money(due);let total=sum(db.debts.map(d=>Number(d.total)||0));document.getElementById('paidBar').style.width=(total?Math.min(100,sum(db.debts.map(paidFor))/total*100):0)+'%';renderBars();renderCategorySections();renderDebts();renderMasters();document.getElementById('budgetInput').value=db.budget||'';document.getElementById('houseName').value=db.house||''}
+function render(){document.getElementById('budgetVal').textContent=money(db.budget);let spent=sum(db.expenses.map(x=>x.amount));let due=sum(db.debts.map(remaining));document.getElementById('spentVal').textContent=money(spent);document.getElementById('leftVal').textContent=money(Number(db.budget)-spent);document.getElementById('debtVal').textContent=money(due);document.getElementById('paidSummary').textContent=money(sum(db.debts.map(paidFor)));document.getElementById('dueSummary').textContent=money(due);let total=sum(db.debts.map(d=>Number(d.total)||0));document.getElementById('paidBar').style.width=(total?Math.min(100,sum(db.debts.map(paidFor))/total*100):0)+'%';renderBars();renderCategorySections();renderDebts()}
 const homeGroups=[
 {key:'Вентиляция и кондиционирование',title:'Вентиляция и кондиционирование'},
 {key:'Электрика',title:'Электрика'},
