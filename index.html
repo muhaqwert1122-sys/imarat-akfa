@@ -92,6 +92,19 @@ if(localStorage.getItem(MIGRATION)!=='done'){
  if(isroil){isroil.total=762000;isroil.payments=isroil.payments||[];const alreadyPaid=sum(isroil.payments);if(alreadyPaid<150000)isroil.payments.push({date:'',amount:150000-alreadyPaid});isroil.comment='Общий долг — 762 000 сом; оплачено — 150 000 сом'}
 }
 const farukh=db.expenses.find(x=>x.id==='imarat-16');if(farukh){farukh.category='Базар Фаруха';farukh.type='Материал';farukh.description='Базар через Хожи ака';farukh.person='Фарух';farukh.amount=150100}
+
+const VENT_FIX='imarat-ventilation-correction-v1';
+if(localStorage.getItem(VENT_FIX)!=='done'){
+ db.expenses=db.expenses.filter(x=>x.id!=='imarat-08');
+ const materials=db.expenses.find(x=>x.id==='imarat-15');
+ if(materials){materials.amount=102000;materials.type='Материал';materials.description='Материалы для вентиляции «Махмум»';materials.category='Вентиляция и кондиционирование';}
+ if(!db.expenses.some(x=>x.id==='imarat-vent-service-maxsimus-28')){
+  db.expenses.push({id:'imarat-vent-service-maxsimus-28',date:'',category:'Вентиляция и кондиционирование',type:'Услуга',description:'Услуга MAXSIMUS',person:'MAXSIMUS',amount:28000,comment:'Вместо аванса 30 000 сом'});
+ }
+ const yusuf=db.debts.find(d=>d.id==='imarat-debt-muhammad-yusuf');
+ if(yusuf){yusuf.work='Вентиляция';yusuf.comment='Наш долг за вентиляцию — показывается отдельно от расходов';}
+ localStorage.setItem(VENT_FIX,'done');
+}
 localStorage.setItem(KEY,JSON.stringify(db))
 }
 function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
@@ -118,8 +131,8 @@ function renderCategorySections(){
   const total=sum(arr.map(x=>x.amount));
   const subtotals=['Материалы','Услуги','Прочие расходы'].map(t=>({t,v:sum(arr.filter(x=>expenseTypeGroup(x)===t).map(x=>x.amount))}));
   const rows=arr.length?arr.map(x=>'<div class="expense-mini"><div class="desc"><strong>'+esc(x.description)+'</strong><small>'+esc(x.date||'Дата не указана')+(x.person?' · '+esc(x.person):'')+' · '+esc(x.type||'Прочее')+'</small></div><div class="amt">'+money(x.amount)+'</div></div>').join(''):'<div class="no-expenses">Пока нет записей.</div>';
-  const category=g.other?'Прочие расходы':g.key;
-  return '<article class="category-box '+(g.other?'wide':'')+'"><div class="category-top"><h3>'+esc(g.title)+'</h3><div class="category-total">'+money(total)+'</div></div><div class="type-totals">'+subtotals.map(s=>'<div class="type-total"><small>'+s.t+'</small><b>'+money(s.v)+'</b></div>').join('')+'</div>'+rows+'</article>';
+  const ventDebt=g.key==='Вентиляция и кондиционирование'?db.debts.filter(d=>String(d.work||'').toLowerCase().includes('вентиляц')).map(d=>'<div class="expense-mini"><div class="desc"><strong>Наш долг — '+esc(d.person)+'</strong><small>Долг по вентиляции · отдельно от расходов</small></div><div class="amt">'+money(remaining(d))+'</div></div>').join(''):'';
+  return '<article class="category-box '+(g.other?'wide':'')+'"><div class="category-top"><h3>'+esc(g.title)+'</h3><div class="category-total">'+money(total)+'</div></div><div class="type-totals">'+subtotals.map(s=>'<div class="type-total"><small>'+s.t+'</small><b>'+money(s.v)+'</b></div>').join('')+'</div>'+rows+ventDebt+'</article>';
  }).join('');
 }
 function renderBars(){let el=document.getElementById('categoryBars');let vals=categories.map(c=>({c,v:sum(db.expenses.filter(x=>x.category===c).map(x=>x.amount))})).filter(x=>x.v).sort((a,b)=>b.v-a.v);if(!vals.length){el.innerHTML='<div class="empty">Пока нет расходов</div>';return}let max=vals[0].v;el.innerHTML=vals.map(x=>`<div class="barrow"><span>${esc(x.c)}</span><div class="bar"><i style="width:${x.v/max*100}%"></i></div><b>${money(x.v)}</b></div>`).join('')}
