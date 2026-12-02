@@ -59,7 +59,7 @@ const seedExpenses=[
 {id:'imarat-13',date:'',category:'Сантехника',type:'Покупка',description:'Сантехническая труба и скрытый механизм',person:'',amount:105700,comment:''},
 {id:'imarat-14',date:'',category:'Доставка и транспорт',type:'Прочее',description:'Мастера, базар, такси и мелкие доставки',person:'',amount:19000,comment:''},
 {id:'imarat-15',date:'',category:'Вентиляция и кондиционирование',type:'Работа мастера',description:'Вентиляция, «Махмум»',person:'Мухаммадюсуф',amount:100000,comment:''},
-{id:'imarat-16',date:'',category:'Прочее',type:'Покупка',description:'Фарух, базар через Хожи ака',person:'Фарух',amount:150100,comment:''}
+{id:'imarat-16',date:'',category:'Строительные работы',type:'Покупка',description:'Базар через Хожи ака',person:'Фарух',amount:150100,comment:''}
 ];
 let db={budget:0,house:'Мой дом',expenses:[],debts:[],masters:[]};
 function load(){
@@ -86,6 +86,7 @@ if(localStorage.getItem(MIGRATION)!=='done'){
  const isroil=db.debts.find(d=>d.id==='imarat-debt-isroiljon');
  if(isroil){isroil.total=762000;isroil.payments=isroil.payments||[];const alreadyPaid=sum(isroil.payments);if(alreadyPaid<150000)isroil.payments.push({date:'',amount:150000-alreadyPaid});isroil.comment='Общий долг — 762 000 сом; оплачено — 150 000 сом'}
 }
+const farukh=db.expenses.find(x=>x.id==='imarat-16');if(farukh){farukh.category='Строительные работы';farukh.type='Покупка';farukh.description='Базар через Хожи ака';farukh.person='Фарух';farukh.amount=150100}
 localStorage.setItem(KEY,JSON.stringify(db))
 }
 function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
