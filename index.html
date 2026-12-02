@@ -93,6 +93,14 @@ if(localStorage.getItem(MIGRATION)!=='done'){
 }
 const farukh=db.expenses.find(x=>x.id==='imarat-16');if(farukh){farukh.category='Базар Фаруха';farukh.type='Материал';farukh.description='Базар через Хожи ака';farukh.person='Фарух';farukh.amount=150100}
 
+const BUILDING_FIX='imarat-building-expenses-v1';
+if(localStorage.getItem(BUILDING_FIX)!=='done'){
+ const rail=db.expenses.find(x=>x.id==='imarat-02');
+ if(rail){rail.amount=17000;rail.description='Рейка';rail.category='Прочие расходы';rail.type='Материал';}
+ const scaff=db.expenses.find(x=>x.id==='imarat-03');
+ if(scaff){scaff.amount=7650;scaff.description='Леса, 4 шт.';scaff.category='Прочие расходы';scaff.type='Материал';}
+ localStorage.setItem(BUILDING_FIX,'done');
+}
 const VENT_FIX='imarat-ventilation-correction-v1';
 if(localStorage.getItem(VENT_FIX)!=='done'){
  db.expenses=db.expenses.filter(x=>x.id!=='imarat-08');
@@ -118,7 +126,7 @@ const homeGroups=[
 {key:'Вентиляция и кондиционирование',title:'Вентиляция и кондиционирование'},
 {key:'Электрика',title:'Электрика'},
 {key:'Сантехника',title:'Сантехника'},
-{key:'Строительные работы',title:'Строительные работы'},
+
 {key:'Базар Фаруха',title:'Базар Фаруха'},
 {key:'Прочие расходы',title:'Прочие расходы',other:true}
 ];
