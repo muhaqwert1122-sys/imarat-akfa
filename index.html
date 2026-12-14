@@ -12,9 +12,9 @@ const groups=[
 {title:'Сантехника',items:[['Сантехническая труба Илес через Исроилжона','Материал','12835'],['Сантехническая труба и скрытый механизм','Материал','105700']]},
 {title:'Строительные работы и прочие',wide:true,items:[['Леса, 4 шт.','Материал','17000'],['Рейка, 7 шт.','Материал','7650'],['Автовышка, 14 этаж','Услуга · 12 ноября 2026','16000'],['Доставка мусора','12 ноября 2026','5600'],['Унитаз, сантехника, доставка и прочее','Доставка','36000'],['Мастера, базар, такси и мелкие доставки','Прочее','19000']]},
 {title:'Отдельный базар Фаруха',items:[['Базар через Хожи ака','Материалы · Фарух','150100']]},
-{title:'Выплаты Исраилжону',items:[['Авансы мастеру Исроилжону','2 и 14 ноября 2026 · 50 000 + 100 000','150000']]}
+{title:'Выплаты Исраилжону',items:[['Авансы мастеру Исроилжону','2 и 14 ноября 2026 · 50 000 + 100 000','150000'],['Дополнительная выплата Исраилжону','14 декабря 2026 · оплата','100000']]}
 ];
-const debtData=[{who:'Исраилджан',why:'Услуга',total:762000,paid:150000},{who:'Мухаммадюсуф',why:'Вентиляция',total:242000,paid:0},{who:'Абдуллох',why:'Материалы для электрики · 74 734 + 16 570',total:91304,paid:0}];
+const debtData=[{who:'Исраилджан',why:'Услуга',total:762000,paid:250000},{who:'Мухаммадюсуф',why:'Вентиляция',total:242000,paid:0},{who:'Абдуллох',why:'Материалы для электрики · 74 734 + 16 570',total:91304,paid:0}];
 const money=x=>Math.round(x).toLocaleString('ru-RU')+' сом', num=x=>Number(x)||0;
 const spent=groups.reduce((a,g)=>a+g.items.reduce((b,r)=>b+num(r[2]),0),0), budget=4000000, totalDebt=debtData.reduce((a,d)=>a+d.total,0), paid=debtData.reduce((a,d)=>a+d.paid,0), due=totalDebt-paid;
 document.querySelector('#budget').textContent=money(budget);document.querySelector('#spent').textContent=money(spent);document.querySelector('#left').textContent=money(budget-spent);document.querySelector('#due').textContent=money(due);
